@@ -69,4 +69,12 @@ public class UserService {
         // matches() compares a raw password against the stored BCrypt hash
         return passwordEncoder.matches(rawPassword, user.getPassword());
     }
+
+    public String login(String email, String rawPassword) {
+        User user = findByEmail(email);
+        if (!checkPassword(user, rawPassword)) {
+            throw new IllegalArgumentException("Invalid credentials");
+        }
+        return "login correct! Here's your card to access the building";
+    }
 }

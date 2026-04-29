@@ -1,5 +1,6 @@
 package com.ironhack.security01.controller;
 
+import com.ironhack.security01.dto.LoginRequest;
 import com.ironhack.security01.dto.RegisterRequest;
 import com.ironhack.security01.model.User;
 import com.ironhack.security01.service.UserService;
@@ -23,6 +24,16 @@ public class AuthController {
         try {
             User user = userService.register(request.getEmail(), request.getPassword(), request.getUsername());
             return ResponseEntity.ok("User registered successfully with email: " + user.getEmail());
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.badRequest().body(e.getMessage());
+        }
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<?> login(@RequestBody LoginRequest request) {
+        try {
+            String message = userService.login(request.getEmail(), request.getPassword());
+            return ResponseEntity.ok(message);
         } catch (IllegalArgumentException e) {
             return ResponseEntity.badRequest().body(e.getMessage());
         }
